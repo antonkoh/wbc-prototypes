@@ -196,13 +196,45 @@ the "any further questions" section from the pilot questionnaire are all exclude
 behaves as in the full variant: the consent lock, the in-review lock, the committee bar, the
 two seeded submissions and the Reset prototype button.
 
+**Styles from the designer's Figma wireframes (20261126)**
+
+The look follows the wireframes in the Figma file "Wikibase Cloud", frame `7147:1734` (read
+only, nothing changed there). Anton asked for their styles, not their behaviour, so behaviour
+and copy stay as decided below, and the differences are listed instead of applied.
+
+- Taken from the wireframes: the platform chrome (white nav bar with logo, greeting and
+  Dashboard / Account / Logout, breadcrumbs, full-width tabs, blue footer) on a white page; a
+  580px column 220px from the left on a 1440px screen; cards with a light border and shadow and
+  24px titles (the Details card keeps the platform's bold 20px title); solid blue, amber and
+  green alerts with 16px text; grey buttons with a dark border; question text in Inter (the
+  wireframes use Codex text styles, which render in Inter); answers and empty states in grey
+  boxes; Codex radios instead of option cards; compact outlined fields with a 12px prompt; red
+  8px asterisks (`assets/required.svg`); the 290px dialog; status pills with Codex icons
+  (`assets/pill-*.svg`); green success and red error snackbars with Close; the Figma logo
+  (`assets/wikibase-cloud-logo-nav.svg`).
+- The nav bar greeting is a placeholder address. Nav buttons and breadcrumbs do nothing.
+- Info icons sit on the Details, Submit for review and Your submissions cards, as drawn. They do
+  nothing. The wireframes have no info icon on About this Wikibase; the toggle there stays.
+- The green "profile complete" notice uses the warning triangle, as drawn.
+- The Review tab lost the status line next to Submit for review ("Tick all three
+  confirmations to submit."); the wireframes have the button alone.
+- Not drawn, so styled here: In review (blue pill, eye icon) and Approved (green pill, check
+  icon); the lock note (indigo alert); the default dark snackbar for "Prototype reset.".
+- Left as it was, though the wireframes differ:
+  - the discard dialog: they ask "Do you want to save your editing progress?" with Discard
+    edits and Save edits, and cannot be dismissed by clicking outside;
+  - required marks: they mark only the reuse and purpose questions, not contributors or consent;
+  - copy: per-field error messages ("Please provide the intended purpose of this Wikibase in
+    order to submit it for review."), "Fill out your wiki profile before submitting.", the
+    snackbar texts, the status names "Pending review" and "Declined", and submission titles
+    "Submission from <date>".
+
 **One screen with working tabs**
 
 - The two panes are gone. Profile and Review are tabs of one screen, because the flow now
   moves between them (Save & continue, Go to Profile, the discard dialog), and side by side
   there is nowhere to move. Settings and Features stay inert.
 - The lane banner keeps one caption, which follows the open tab.
-- Header, tabs and cards sit in one centred column, 880px at most.
 - The committee bar stays under the screen. Its empty-state line points at the Review tab
   instead of "on the right".
 
@@ -233,15 +265,13 @@ two seeded submissions and the Reset prototype button.
   as Keep editing. Discarding drops the changes and opens the Review tab. With no changes,
   edit mode is left without asking.
 - There is no Cancel in edit mode, as in the design. Save without changes is the way out.
-- The profile buttons are outlined in dark grey, as in the design. The Review tab keeps the
-  full variant's blue Submit for review button; the design does not show it.
 - If the committee picks up the submission while the profile is in edit mode, edit mode is
   left and unsaved changes are dropped.
 
 **Review tab**
 
 - "This instance is temporary. To keep it, submit it for review by the hosting policy review
-  committee." moves from the card subtitle into a light blue info box.
+  committee." moves from the card subtitle into a blue info box.
 - The profile notice, orange "Fill out and save your wiki profile before submitting." or green
   "Your wiki profile is complete and saved...", carries a Go to Profile button in both states.
   It opens the Profile tab in read mode.
