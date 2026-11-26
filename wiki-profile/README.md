@@ -2,8 +2,9 @@
 
 Live: https://wbc-hp-submissions.netlify.app
 
-The manager's side of the hosting policy review process, shown as two panes side by side
-so both halves of the flow can be discussed in one view.
+The manager's side of the hosting policy review process. The full and MVP variants show it
+as two panes side by side so both halves of the flow can be discussed in one view; the
+design update shows one screen with working tabs (see its section below).
 
 | Pane | Title | What it shows |
 |---|---|---|
@@ -13,23 +14,25 @@ so both halves of the flow can be discussed in one view.
 The two panes are separated by a dark gutter in the same colour as the prototype banner,
 to make clear they are two different screens rather than one page.
 
-## Two variants
+## Variants
 
 The submissions story has an open capacity decision: build the wiki profile in the
 platform, or keep the questionnaire in an external tool for now. Each option has its own
-page, and the prototype banner switches between them.
+page, and the prototype banner switches between them. A third page, the design update,
+reworks the full variant after a design review (20261126); it is not a third scope option.
 
 | URL | File | Scope |
 |---|---|---|
-| `/` | `index.html` | Landing page, picks one of the two |
+| `/` | `index.html` | Landing page, picks one of the variants |
 | `/full` | `full/index.html` | Full scope - wiki profile in the platform, full submission model |
 | `/mvp` | `mvp/index.html` | MVP scope - external questionnaire, one open submission at a time |
+| `/design-update` | `design-update/index.html` | Full scope after the design review - one screen with working tabs, profile in read and edit mode |
 
-The two variants are **separate files on purpose**. They are expected to diverge as the
-decision is discussed, and the full one must not break while the MVP one is edited. Fixes
-that apply to both have to be made twice.
+The variants are **separate files on purpose**. They are expected to diverge as the
+decision is discussed, and one must not break while another is edited. Fixes that apply to
+more than one have to be made in each.
 
-`assets/` stays at the folder root; both variants reference it as `../assets/`.
+`assets/` stays at the folder root; every variant references it as `../assets/`.
 
 ## Decisions baked into the full variant
 
@@ -186,6 +189,64 @@ the "any further questions" section from the pilot questionnaire are all exclude
   so the committee knows which Wikibase an answer belongs to.
 - A free-text field under the confirmations lets the manager pass additional information to
   the review committee. Optional, capped at 1000 characters.
+
+## Decisions baked into the design update
+
+`design-update/index.html` started as a copy of `full/index.html`. Everything not listed here
+behaves as in the full variant: the consent lock, the in-review lock, the committee bar, the
+two seeded submissions and the Reset prototype button.
+
+**One screen with working tabs**
+
+- The two panes are gone. Profile and Review are tabs of one screen, because the flow now
+  moves between them (Save & continue, Go to Profile, the discard dialog), and side by side
+  there is nowhere to move. Settings and Features stay inert.
+- The lane banner keeps one caption, which follows the open tab.
+- Header, tabs and cards sit in one centred column, 880px at most.
+- The committee bar stays under the screen. Its empty-state line points at the Review tab
+  instead of "on the right".
+
+**Profile, read and edit mode**
+
+- The profile opens in read mode. Each question keeps its lead and explanation; under it sits
+  the saved answer, or a grey box, "This section is empty. Please provide the missing
+  information." Optional questions get the box too, as in the design.
+- Read mode shows no asterisks. Edit mode keeps them on the four mandatory answers, the
+  consent included.
+- The card subtitle is replaced by a blue call to action: "Keeping your Profile up to date
+  helps people find and understand your Wikibase. This is also what the review committee
+  reads when you submit this instance." The info icon in the card title shows and hides it.
+  It is shown when the page opens.
+- Edit profile buttons sit under the call to action and at the bottom of the card. While the
+  committee reviews a submission both are disabled and the lock note shows.
+- Read mode hides the consent checkbox and its fine print, as in the design; the privacy
+  warning stays, in the design's yellow with orange text. Known gap: someone who saved without
+  consent sees nothing telling them it is missing. Only Save & continue catches it.
+- Edit mode works on a copy of the saved profile, so read mode and the Review tab always show
+  what was saved.
+- Save saves whatever is there, missing answers included, and goes back to read mode.
+- Save & continue review submission checks the four mandatory answers. All there: it saves and
+  opens the Review tab. Any missing: it saves nothing, marks each missing answer "Required to
+  submit for review.", scrolls to the first one and stays in edit mode.
+- Going to the Review tab from edit mode with unsaved changes opens a dialog, "Discard your
+  changes?", with Keep editing and Discard changes. Clicking outside it or pressing Esc counts
+  as Keep editing. Discarding drops the changes and opens the Review tab. With no changes,
+  edit mode is left without asking.
+- There is no Cancel in edit mode, as in the design. Save without changes is the way out.
+- The profile buttons are outlined in dark grey, as in the design. The Review tab keeps the
+  full variant's blue Submit for review button; the design does not show it.
+- If the committee picks up the submission while the profile is in edit mode, edit mode is
+  left and unsaved changes are dropped.
+
+**Review tab**
+
+- "This instance is temporary. To keep it, submit it for review by the hosting policy review
+  committee." moves from the card subtitle into a light blue info box.
+- The profile notice, orange "Fill out and save your wiki profile before submitting." or green
+  "Your wiki profile is complete and saved...", carries a Go to Profile button in both states.
+  It opens the Profile tab in read mode.
+- The notice turns green only when the saved profile has all four mandatory answers, since a
+  saved profile can now be incomplete.
 
 ## Stack
 
