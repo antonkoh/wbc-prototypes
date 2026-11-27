@@ -218,8 +218,13 @@ and copy stay as decided below, and the differences are listed instead of applie
 - The green "profile complete" notice uses the warning triangle, as drawn.
 - The Review tab lost the status line next to Submit for review ("Tick all three
   confirmations to submit."); the wireframes have the button alone.
+- The lock note follows the locked-state card added to the wireframes on 20261127 (node
+  `7138:8778`): an outlined alert in info blue, white inside, with the info icon, between the
+  call to action and Edit profile. Its text there repeats the call to action, a placeholder, so
+  the note keeps its own wording. The Edit profile buttons are drawn in their normal style
+  there; they stay disabled here, since nothing can be edited while the committee reviews.
 - Not drawn, so styled here: In review (blue pill, eye icon) and Approved (green pill, check
-  icon); the lock note (indigo alert); the default dark snackbar for "Prototype reset.".
+  icon); the default dark snackbar for "Prototype reset.".
 - Left as it was, though the wireframes differ:
   - the discard dialog: they ask "Do you want to save your editing progress?" with Discard
     edits and Save edits, and cannot be dismissed by clicking outside;
@@ -274,7 +279,8 @@ and copy stay as decided below, and the differences are listed instead of applie
   committee." moves from the card subtitle into a blue info box.
 - The profile notice, orange "Fill out and save your wiki profile before submitting." or green
   "Your wiki profile is complete and saved...", carries a Go to Profile button in both states.
-  It opens the Profile tab in read mode.
+  It opens the Profile tab straight in edit mode, scrolled to the About card (Anton, 20261127).
+  The button only shows while no submission is open, so the profile is never locked then.
 - The notice turns green only when the saved profile has all four mandatory answers, since a
   saved profile can now be incomplete.
 

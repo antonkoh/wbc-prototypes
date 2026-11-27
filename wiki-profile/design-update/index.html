@@ -276,8 +276,8 @@
     .alert--info    { background: #2196f3; color: #fff; }
     .alert--warning { background: #ffecb3; color: #e65100; }
     .alert--success { background: #e8f5e9; color: #1b5e20; }
-    /* not in the wireframes: the lock note keeps the indigo of the In review state */
-    .alert--locked  { background: #e8eaf6; color: #283593; }
+    /* the lock note while the committee reviews a submission: outlined in info blue (Figma) */
+    .alert--locked  { background: #fff; border: 1px solid #2196f3; color: #2196f3; padding: 16px; }
     /* the profile notice on the Review tab, with Go to Profile inside on the right */
     .alert--with-btn { padding-right: 11px; }
     .alert .alert-btn { flex: 0 0 auto; }
@@ -632,7 +632,7 @@
         </v-expand-transition>
 
         <div class="alert alert--locked" v-if="profileLocked">
-          <v-icon color="indigo darken-3">mdi-lock-outline</v-icon>
+          <v-icon color="info">mdi-information-outline</v-icon>
           <span class="alert-text">
             The review committee is reviewing your submission. You can edit your wiki profile
             again once they have made a decision.
@@ -891,7 +891,7 @@
           <span class="alert-text" v-else>
             Fill out and save your wiki profile before submitting.
           </span>
-          <v-btn small outlined class="btn-outline alert-btn" @click="goTab('profile')">Go to Profile</v-btn>
+          <v-btn small outlined class="btn-outline alert-btn" @click="editProfileFromReview">Go to Profile</v-btn>
         </div>
 
         <div class="check-lead">
@@ -1269,6 +1269,26 @@ new Vue({
     },
     pickReuse(value) {
       this.draft.reuseChoice = value;
+    },
+    // Go to Profile on the Review tab opens the profile straight in edit mode, scrolled to the
+    // About card. The button only shows while no submission is open, so the profile is never
+    // locked at this point; the guard is there in case that changes.
+    editProfileFromReview() {
+      this.tab = 'profile';
+      if (this.profileLocked) {
+        this.scrollToTop();
+        return;
+      }
+      this.draft = copy(this.saved);
+      this.showErrors = false;
+      this.editing = true;
+      this.$nextTick(() => {
+        const pane = this.$refs.pane;
+        const ref = this.$refs.aboutCard;
+        const card = ref && (ref.$el || ref);
+        if (!pane || !card) return;
+        pane.scrollTop += card.getBoundingClientRect().top - pane.getBoundingClientRect().top - 12;
+      });
     },
     commitDraft() {
       this.saved = copy(this.draft);
